@@ -15,11 +15,11 @@ export function About() {
         </div>
 
         {/* Journey — three steps */}
-        <ol className="reveal mt-16 grid gap-4 sm:grid-cols-3">
+        <ol className="mt-16 grid gap-4 sm:grid-cols-3">
           {about.path.map((step) => (
             <li
               key={step.step}
-              className="card card-lift group relative overflow-hidden p-7"
+              className="reveal card card-lift group relative overflow-hidden p-7"
             >
               <div
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"

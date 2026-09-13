@@ -314,7 +314,11 @@ body {
   }
 }
 
-/* ---------- Scroll reveal (CSS-first, IO fallback class) ---------- */
+/* ---------- Scroll reveal (CSS-first, IO fallback class) ----------
+   Contract: `.reveal` goes on elements SHORTER than the viewport — individual
+   cards, rows, headers. Never on tall wrappers: `entry` ranges are measured
+   against element height, so a wrapper taller than the viewport keeps its
+   upper content at partial opacity for hundreds of pixels of scrolling. */
 
 @supports (animation-timeline: view()) {
   .reveal {
@@ -399,20 +403,27 @@ body {
   }
 }
 
-/* ---------- Cards ---------- */
+/* ---------- Cards ----------
+   Component classes live in the components layer so Tailwind utilities
+   (bg-ink, bg-accent-soft, …) layered after them can still override the
+   default surface. Unlayered CSS outranks every layer — left unlayered,
+   .card's white background silently swallowed bg-ink and turned the ink
+   objective card's white text invisible. */
 
-.card {
-  background: var(--surface);
-  border-radius: var(--r-xl);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--dur-hover) var(--spring-snappy),
-    box-shadow var(--dur-hover) var(--ease-out);
-}
+@layer components {
+  .card {
+    background: var(--surface);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--dur-hover) var(--spring-snappy),
+      box-shadow var(--dur-hover) var(--ease-out);
+  }
 
-@media (hover: hover) and (pointer: fine) {
-  .card-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-float);
+  @media (hover: hover) and (pointer: fine) {
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-float);
+    }
   }
 }
 
