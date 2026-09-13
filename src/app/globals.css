@@ -383,6 +383,44 @@ body {
   }
 }
 
+/* ---------- Typeline (hero phrase cycler) ----------
+   Per-keystroke micro motion: each landed character blurs up into place.
+   The caret holds solid while keys land, blinks while holding. */
+
+.typeline-char {
+  display: inline-block;
+  animation: char-in 150ms var(--ease-out) both;
+}
+
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em) scale(0.97);
+    filter: blur(3px);
+  }
+}
+
+.typeline-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.08em;
+  margin-left: 3px;
+  translate: 0 0.15em;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+.typeline-caret[data-solid="true"] {
+  animation: none;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Ambient orbs (hero bubbles) ---------- */
 
 .orb {

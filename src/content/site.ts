@@ -146,3 +146,11 @@ export const footer = {
   credit: { name: "Vasu Sharma", url: "https://www.linkedin.com/in/vasusharma-code" },
   copyright: "DD Robocon",
 } as const;
+
+/** Hero typeline — the verbs of the 2027 game, cycled by <Typeline />. */
+export const typeline = [
+  "Build the temple towers.",
+  "Claim the Sanctuary Mandate.",
+  "Enshrine the Mustika.",
+  "Represent India.",
+] as const;
