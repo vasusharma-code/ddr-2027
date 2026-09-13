@@ -6,19 +6,23 @@ export function Timeline() {
     <section aria-labelledby="timeline-heading" className="section bg-surface-alt">
       <div className="container-apple">
         <div className="reveal max-w-[46ch]">
-          <p className="eyebrow mb-4">Mark the calendar</p>
+          <p className="eyebrow mb-4">ABU Robocon 2027 · Official dates</p>
           <h2 id="timeline-heading" className="title-section mb-5">
             One week in Solo.
           </h2>
           <p className="body-copy">
-            {contest.title} runs {contest.contestDay} at {contest.venue} — the climax of a
-            five-day international week.
+            These are the official {contest.title} international dates — the Asia-Pacific
+            week hosted in {contest.host}. India&apos;s national qualifier runs on its own
+            DD Robocon 2027 calendar, announced separately.
           </p>
         </div>
 
-        {/* Schedule */}
+        {/* Schedule — explicitly ABU Robocon 2027, the international week */}
+        <p className="reveal mt-14 text-[13px] font-medium uppercase tracking-[0.06em] text-ink-2">
+          ABU Robocon 2027 — international week · Solo, Indonesia
+        </p>
         {/* Reveal per row, not on the tall list wrapper */}
-        <ol className="mt-14 max-w-3xl">
+        <ol className="mt-2 max-w-3xl">
           {schedule.map((day) => (
             <li key={day.date} className="reveal">
               <div
