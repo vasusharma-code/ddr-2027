@@ -62,8 +62,7 @@ export const schedule = [
 
 export const game = {
   concept:
-    "Ancient engineers built monumental temple circuits across the archipelago as one energy network. Teams resurrect the stone architecture — a three-minute marathon of relentless vertical logistics.",
-  match: "3-minute red-vs-blue matches. No early finish — the full three minutes are always played.",
+    "Ancient temple circuits across the archipelago, rebuilt as one energy network — a three-minute marathon of relentless vertical logistics.",
   robots: [
     {
       name: "TR — Transporter Robot",
@@ -112,7 +111,7 @@ export const awards = [
 
 export const about = {
   intro:
-    "DD Robocon is India's national robotics championship, organized by Doordarshan. Engineering teams from across the country design and fabricate robots to the ABU Robocon rulebook — the national champion represents India at the ABU Asia-Pacific Robot Contest.",
+    "India's national robotics championship, organized by Doordarshan. Teams build to the ABU rulebook — the champion represents India at the Asia-Pacific contest.",
   path: [
     {
       step: "01",
@@ -122,12 +121,12 @@ export const about = {
     {
       step: "02",
       title: "Win DD Robocon India",
-      detail: "National selection contest following the official ABU Robocon 2027 rulebook.",
+      detail: "India's national selection, played to the official rulebook.",
     },
     {
       step: "03",
       title: "Represent India",
-      detail: "The champion travels to Solo, Indonesia for ABU Robocon 2027.",
+      detail: "The champion flies to Solo for the international week.",
     },
   ],
   institutions: [

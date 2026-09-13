@@ -21,8 +21,8 @@ export function Legacy() {
                 Relive DD Robocon 2026.
               </h2>
               <p className="body-copy">
-                Results, brackets, awards and the full story of the last national
-                championship — live on the 2026 site.
+                Results, brackets, awards — the full story of the last championship,
+                live on the 2026 site.
               </p>
               <a
                 href={site.links.ddr2026}

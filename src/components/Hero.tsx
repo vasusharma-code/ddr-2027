@@ -64,8 +64,8 @@ export function Hero() {
         </h1>
 
         <p className="fade-in lede max-w-[42ch]" style={{ "--line-delay": "320ms" } as CSSProperties}>
-          DD Robocon 2027 is India&apos;s national robotics championship. One team
-          earns the right to represent the country at{" "}
+          India&apos;s national robotics championship. One team earns the right to
+          represent the country at{" "}
           <strong className="font-semibold text-ink">
             &ldquo;{contest.theme}&rdquo;
           </strong>{" "}

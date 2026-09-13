@@ -59,8 +59,8 @@ export function About() {
             ))}
           </ul>
           <p className="mt-8 max-w-[52ch] text-[13px] leading-relaxed text-ink-2">
-            Internationally, {contest.title} is owned by {contest.organizer} and hosted in 2027
-            by {contest.hostCommittee} in {contest.host}.
+            The international edition belongs to {contest.organizer}, hosted 2027 by{" "}
+            {contest.hostCommittee}.
           </p>
         </div>
       </div>
