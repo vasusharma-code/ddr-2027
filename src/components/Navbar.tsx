@@ -52,10 +52,10 @@ export function Navbar() {
           className="flex min-h-11 items-center gap-2.5 rounded-lg"
           aria-label="DD Robocon 2027 — home"
         >
-          <span className="flex items-center gap-1.5">
-            <Image src="/brand/iit-delhi.png" alt="IIT Delhi" width={26} height={20} className="h-6 w-auto object-contain" />
-            <Image src="/brand/dd.png" alt="Doordarshan" width={26} height={22} className="h-6 w-auto object-contain" />
-            <Image src="/brand/stpi.png" alt="STPI" width={44} height={24} className="h-5 w-auto object-contain" />
+          <span className="flex items-center gap-2.5">
+            <Image src="/brand/iit-delhi.png" alt="IIT Delhi" width={42} height={32} className="h-8 w-auto object-contain" />
+            <Image src="/brand/dd.png" alt="Doordarshan" width={38} height={32} className="h-8 w-auto object-contain" />
+            <Image src="/brand/stpi.png" alt="STPI" width={52} height={28} className="h-7 w-auto object-contain" />
           </span>
           <span className="hidden text-[15px] font-semibold tracking-[-0.01em] text-ink sm:inline">
             DD Robocon <span className="text-accent">2027</span>

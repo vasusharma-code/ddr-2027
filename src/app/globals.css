@@ -82,7 +82,7 @@
   --container: 1200px; /* full bento width — 980 left too much blank margin */
   --container-wide: 1440px;
   --gutter: clamp(20px, 5vw, 48px);
-  --nav-h: 52px;
+  --nav-h: 60px;
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
