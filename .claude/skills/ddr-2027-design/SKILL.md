@@ -17,7 +17,9 @@ contest: calm, precise, alive. Light theme only. Nothing ships that looks vibe-c
 ## Non-negotiables
 
 1. **Light theme ONLY.** No dark mode, no `prefers-color-scheme` color flips, no dark UI
-   screenshots. Dark imagery may appear inside media, never as UI chrome.
+   screenshots. Dark imagery may appear inside media, never as UI chrome. Sole exception:
+   **one ink feature card per page** (`bg-ink` with white text) as the single bold content
+   moment — the homepage's is the game-objective card in `Game.tsx`; do not add a second.
 2. **Responsive by proof, not by claim.** Every change is checked at 375px, 768px, and 1440px
    minimum. No horizontal scroll at any width ≥ 320px. Touch targets ≥ 44×44px.
 3. **Every interactive element has motion** — hover, press, focus, and entrance. Motion is
@@ -33,9 +35,9 @@ contest: calm, precise, alive. Light theme only. Nothing ships that looks vibe-c
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/globals.css` | Design tokens (CSS custom properties) + base styles. Tokens are the single source of truth. |
-| `src/components/` | All UI components. Server Components by default; `"use client"` only where interactivity demands it. |
-| `src/lib/motion.ts` | Shared spring/easing/variant definitions. Never inline random spring numbers in components. |
+| `src/app/globals.css` | Design tokens (CSS custom properties) + base styles + the entire motion system (springs, reveal, orbs, mask reveal). Tokens are the single source of truth. |
+| `src/components/` | All UI components. Server Components by default; `"use client"` only where interactivity demands it (Navbar, MotionFX are the only client components). |
+| `src/components/MotionFX.tsx` | The whole client-side motion engine: IO reveal fallback + liquid pointer tracking (~1KB). No animation library — never add one. |
 | `src/content/` | All copy and data (contest facts, timeline, links). UI files never hardcode facts. |
 | `docs/research/` | The research this design is grounded in (ABU Robocon 2027 facts, Apple design system). Read before adding content sections. |
 | `.claude/skills/apple-design/` | Full Apple HIG reference (122 pages). Consult `references/hig/` pages relevant to what you're building; use its review lenses before finishing. |
@@ -76,7 +78,9 @@ contest: calm, precise, alive. Light theme only. Nothing ships that looks vibe-c
 
 ## Motion contract
 
-- All springs/easings/variants come from `src/lib/motion.ts`. Named tokens only.
+- All springs/easings are CSS custom properties in `globals.css`
+  (`--spring-default`, `--spring-snappy`, `--ease-reveal`, `--ease-out`, `--ease-press`).
+  Named tokens only — never inline raw easing values.
 - Entrance reveals: fade + 12–24px rise, spring or `cubic-bezier(0.22, 1, 0.36, 1)`, stagger
   60–90ms between siblings.
 - Scroll reveals via `IntersectionObserver`-based `Reveal` wrapper (or CSS
