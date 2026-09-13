@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { contest, site } from "@/content/site";
+import { Typeline } from "./Typeline";
 
 /**
  * Hero — server-rendered, zero JS. One-shot CSS mask reveal on load,
@@ -63,7 +64,12 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="fade-in lede max-w-[42ch]" style={{ "--line-delay": "320ms" } as CSSProperties}>
+        {/* Typed phrase cycler — the verbs of the game, landing key by key */}
+        <div className="fade-in mb-7" style={{ "--line-delay": "280ms" } as CSSProperties}>
+          <Typeline />
+        </div>
+
+        <p className="fade-in lede max-w-[42ch]" style={{ "--line-delay": "380ms" } as CSSProperties}>
           India&apos;s national robotics championship. One team earns the right to
           represent the country at{" "}
           <strong className="font-semibold text-ink">
