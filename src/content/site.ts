@@ -19,8 +19,10 @@ export const site = {
     rulebookPage: "https://aburobocon2027.id/rulebook/",
     ruleQuestions: "https://aburobocon2027.id/faq/",
     trailer: "https://www.youtube.com/watch?v=bFE8zVLjMnE",
-    instagram: "https://www.instagram.com/aburobocon2027",
-    tiktok: "https://www.tiktok.com/@aburobocon2027",
+    // DD Robocon's own channels (from the 2026 site footer) — ABU has none here
+    youtube: "https://youtube.com/@ddnationalrobocon2441",
+    instagram: "https://www.instagram.com/ddrobocon",
+    facebook: "https://www.facebook.com/share/18nEjBGXC4/",
     ddr2026: "https://ddrobocon2026.vercel.app/",
   },
 } as const;
