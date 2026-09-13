@@ -343,6 +343,42 @@ body {
   }
 }
 
+/* ---------- Hero load mask reveal (one-shot, CSS-only) ---------- */
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em; /* keep descenders inside the mask */
+  margin-block: -0.06em;
+}
+
+.mask-line > span {
+  display: inline-block;
+  transform: translateY(112%) rotate(1.5deg);
+  transform-origin: left top;
+  animation: mask-in 900ms var(--spring-default) both;
+  animation-delay: var(--line-delay, 0ms);
+  will-change: transform;
+}
+
+@keyframes mask-in {
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade-in 800ms var(--ease-out) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Ambient orbs (hero bubbles) ---------- */
 
 .orb {
