@@ -160,7 +160,7 @@ Concentric rule: **inner radius = outer radius − padding** (so nested corners 
 | Primary/secondary buttons | `--r-pill` (capsule) | iOS Liquid Glass buttons are capsules |
 | Tertiary/inline buttons | `--r-md` | |
 | Text inputs | `--r-sm` (8px) | with 12px inner padding |
-| Standard card | `--r-xl` (20px) | padding 20px → nested chips `--r-xs` (6px) = 20−(2×7)? use 20px padding → inner 0? see below |
+| Standard card | `--r-xl` (20px) | padding 12px → nested chips/media `--r-sm` (8px) |
 | Hero/feature panel | `--r-2xl` (28px) | padding 20px → inner elements 8px |
 | Modal/sheet | `--r-3xl` (36px), top-only on mobile sheets | |
 | Concentric example | outer 28, padding 20 → inner **8** | 28 − 20 = 8 ✓ |

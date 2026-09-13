@@ -1,26 +1,413 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DD Robocon 2027 — Design tokens
+   Apple-inspired, light theme ONLY. Single source of truth.
+   Values: docs/research/apple-design-system.md (HIG-derived)
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Canvas & surfaces */
+  --canvas: #fbfbfd;        /* page ground — Apple.com signature near-white */
+  --surface: #ffffff;       /* cards, elevated surfaces */
+  --surface-alt: #f5f5f7;   /* alternating section band */
+  --surface-grouped: #f2f2f7;
+
+  /* Ink (iOS light label ladder) */
+  --ink: #1d1d1f;           /* primary text — near-black */
+  --ink-2: rgba(60, 60, 67, 0.61);  /* secondary copy */
+  --ink-3: rgba(60, 60, 67, 0.36);  /* tertiary / separators */
+  --ink-4: rgba(60, 60, 67, 0.18);  /* disabled / watermark */
+
+  /* Hairlines & separators */
+  --hairline: rgba(0, 0, 0, 0.08);
+  --separator: rgba(60, 60, 67, 0.2);
+
+  /* Accent — one blue carries all interactivity */
+  --accent: #0071e3;        /* Apple.com action blue */
+  --accent-hover: #0077ed;
+  --accent-active: #0064d2;
+  --accent-soft: rgba(0, 113, 227, 0.09);
+  --on-accent: #ffffff;
+
+  /* Reserved: championship gold — champion/winner moments only */
+  --gold: #b25000;
+  --gold-soft: rgba(210, 130, 30, 0.12);
+
+  /* Status */
+  --status-red: #d70015;
+  --status-green: #248a3d;
+
+  /* Liquid glass materials (light) */
+  --glass-nav: rgba(251, 251, 253, 0.8);
+  --glass-card: rgba(255, 255, 255, 0.65);
+  --glass-thin: rgba(255, 255, 255, 0.4);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+
+  /* Shadows — soft, layered, low-opacity */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.05);
+
+  /* Concentric corner radii — inner = outer − padding */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+  --r-3xl: 36px;
+  --r-pill: 980px;
+
+  /* Motion — springs as linear() easing + short curves */
+  --spring-default: linear(
+    0, 0.12 5%, 0.35 10%, 0.57 15%, 0.74 20%, 0.87 25%, 0.94 30%, 0.98 35%,
+    1 40%, 1.01 50%, 1.008 55%, 1.006 60%, 1.004 65%, 1.002 70%, 1 80%
+  );
+  --spring-snappy: linear(
+    0, 0.21 8%, 0.54 17%, 0.8 25%, 0.95 33%, 1.01 42%, 1.03 50%, 1.02 58%,
+    1.01 67%, 1 83%
+  );
+  --ease-reveal: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-press: 120ms;
+  --dur-hover: 200ms;
+  --dur-reveal: 700ms;
+
+  /* Layout */
+  --container: 980px;
+  --container-wide: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --nav-h: 52px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    var(--font-inter), "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Map tokens into Tailwind utilities (bg-canvas, text-ink, rounded-card …) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-sans);
+  --radius-card: var(--r-xl);
+  --radius-panel: var(--r-2xl);
+  --radius-pill: var(--r-pill);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light; /* light theme only */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.container-apple {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(64px, 10vw, 140px);
+}
+
+/* ---------- Type roles ---------- */
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.display-hero {
+  font-size: clamp(2.75rem, 1.1rem + 7.2vw, 5rem);
+  font-weight: 640;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.title-section {
+  font-size: clamp(1.75rem, 1rem + 3.2vw, 3rem);
+  font-weight: 640;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: clamp(1.0625rem, 1rem + 0.6vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.body-copy {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Materials ---------- */
+
+.glass-nav {
+  background: rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid transparent;
+  transition: background 300ms var(--ease-out), border-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.glass-nav.scrolled {
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom-color: var(--hairline);
+  box-shadow: var(--shadow-nav);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav.scrolled {
+    background: rgba(251, 251, 253, 0.97);
+  }
+}
+
+.glass-chip {
+  background: var(--glass-card);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  backdrop-filter: saturate(150%) blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-sm);
+}
+
+/* ---------- Buttons (capsule, liquid, elastic press) ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px; /* touch target floor */
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--r-pill);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform var(--dur-hover) var(--spring-snappy),
+    background var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-press);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: scale(1.02);
+  }
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.32);
+  }
+}
+
+.btn-primary:active {
+  background: var(--accent-active);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--separator);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: var(--surface-alt);
+    border-color: var(--ink-3);
+  }
+}
+
+/* Liquid cursor-following highlight — --mx/--my set by LiquidFX */
+.btn-liquid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    140px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.4),
+    transparent 60%
+  );
+  transition: opacity 250ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-liquid:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- Scroll reveal (CSS-first, IO fallback class) ---------- */
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up var(--dur-reveal) var(--ease-reveal) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity var(--dur-reveal) var(--ease-reveal),
+      transform var(--dur-reveal) var(--ease-reveal);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Ambient orbs (hero bubbles) ---------- */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  animation: orb-drift 24s var(--ease-reveal) infinite alternate;
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-hover) var(--spring-snappy),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+/* ---------- Blueprint grid (carried from DD Robocon identity) ---------- */
+
+.blueprint {
+  background-image: linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
+}
+
+/* ---------- Reduced motion — mandatory ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .orb {
+    animation: none !important;
+  }
 }
