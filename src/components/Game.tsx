@@ -16,10 +16,12 @@ export function Game() {
           </p>
         </div>
 
-        {/* Bento grid */}
-        <div className="reveal mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {/* Bento grid — reveal per card, never on the tall wrapper (a wrapper
+            taller than the viewport stalls the scroll-driven animation and
+            leaves early cards at partial opacity) */}
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Concept — spans full width on desktop */}
-          <div className="card card-lift relative overflow-hidden bg-ink p-8 text-white md:col-span-2 lg:col-span-3">
+          <div className="reveal card card-lift relative overflow-hidden bg-ink p-8 text-white md:col-span-2 lg:col-span-3">
             <div
               className="orb right-[-6%] top-[-40%] h-[340px] w-[340px]"
               style={{
@@ -46,7 +48,7 @@ export function Game() {
 
           {/* Robots */}
           {game.robots.map((robot) => (
-            <div key={robot.name} className="card card-lift p-7">
+            <div key={robot.name} className="reveal card card-lift p-7">
               <span className="glass-chip inline-flex h-10 w-10 items-center justify-center rounded-md text-accent">
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <rect x="4.5" y="7.5" width="11" height="8" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
@@ -63,7 +65,7 @@ export function Game() {
           ))}
 
           {/* Mandate card */}
-          <div className="card card-lift bg-accent-soft p-7">
+          <div className="reveal card card-lift bg-accent-soft p-7">
             <span className="text-[13px] font-medium uppercase tracking-[0.08em] text-accent">
               Unlock
             </span>
@@ -80,7 +82,7 @@ export function Game() {
           {game.objects.map((object) => (
             <div
               key={object.name}
-              className="card card-lift flex items-start justify-between gap-4 p-7"
+              className="reveal card card-lift flex items-start justify-between gap-4 p-7"
             >
               <div className="max-w-[34ch]">
                 <h3 className="text-lg font-semibold tracking-[-0.017em] text-ink">
@@ -98,7 +100,7 @@ export function Game() {
           ))}
 
           {/* Constraints */}
-          <div className="card p-7 md:col-span-2 lg:col-span-1">
+          <div className="reveal card p-7 md:col-span-2 lg:col-span-1">
             <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2">
               Robot constraints
             </p>

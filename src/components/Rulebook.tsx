@@ -16,13 +16,13 @@ export function Rulebook() {
           </p>
         </div>
 
-        <div className="reveal mt-14 grid gap-4 md:grid-cols-2">
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
           {/* Rulebook card */}
           <a
             href={site.links.rulebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="card card-lift group flex items-center gap-6 p-7 sm:p-8"
+            className="reveal card card-lift group flex items-center gap-6 p-7 sm:p-8"
           >
             <span className="glass-chip flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-accent">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -69,7 +69,7 @@ export function Rulebook() {
             href={site.links.ruleQuestions}
             target="_blank"
             rel="noopener noreferrer"
-            className="card card-lift group flex items-center gap-6 p-7 sm:p-8"
+            className="reveal card card-lift group flex items-center gap-6 p-7 sm:p-8"
           >
             <span className="glass-chip flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-accent">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">

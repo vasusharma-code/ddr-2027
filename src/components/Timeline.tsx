@@ -17,9 +17,10 @@ export function Timeline() {
         </div>
 
         {/* Schedule */}
-        <ol className="reveal mt-14 max-w-3xl">
+        {/* Reveal per row, not on the tall list wrapper */}
+        <ol className="mt-14 max-w-3xl">
           {schedule.map((day) => (
-            <li key={day.date}>
+            <li key={day.date} className="reveal">
               <div
                 className={`flex items-baseline gap-5 border-b border-hairline py-5 transition-colors duration-200 sm:gap-8 ${
                   day.highlight ? "border-transparent" : ""
