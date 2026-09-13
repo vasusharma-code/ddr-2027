@@ -12,7 +12,6 @@ export function Rulebook() {
           </h2>
           <p className="body-copy">
             Every dimension, every score, every violation — the complete game in one PDF.
-            National contests follow the official {contest.rulebookVersion}.
           </p>
         </div>
 
@@ -93,7 +92,7 @@ export function Rulebook() {
                 Questions on a rule?
               </p>
               <p className="mt-1 text-[15px] text-ink-2">
-                Put them to the international committee — up to three per submission.
+                Direct to the international committee — up to three per submission.
               </p>
               <p className="mt-3 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent">
                 Open the rule question form

@@ -11,9 +11,8 @@ export function Timeline() {
             One week in Solo.
           </h2>
           <p className="body-copy">
-            These are the official {contest.title} international dates — the Asia-Pacific
-            week hosted in {contest.host}. India&apos;s national qualifier runs on its own
-            DD Robocon 2027 calendar, announced separately.
+            The official {contest.title} international week. India&apos;s qualifier —
+            DD Robocon 2027 — runs on its own calendar, announced separately.
           </p>
         </div>
 

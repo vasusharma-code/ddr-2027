@@ -11,9 +11,6 @@ export function Game() {
             {contest.theme}
           </h2>
           <p className="body-copy">{game.concept}</p>
-          <p className="mt-4 text-[15px] font-medium tracking-[-0.01em] text-ink">
-            {game.match}
-          </p>
         </div>
 
         {/* Bento grid — reveal per card, never on the tall wrapper (a wrapper
