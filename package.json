@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "serve out",
+    "build": "next build && node scripts/postbuild.mjs",
+    "start": "serve build",
     "lint": "eslint"
   },
   "dependencies": {
