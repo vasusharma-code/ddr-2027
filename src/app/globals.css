@@ -34,6 +34,12 @@
   --gold: #b25000;
   --gold-soft: rgba(210, 130, 30, 0.12);
 
+  /* Homepage PDF brand colors (UI/DD Robocon 2027 The Quest for Mustika.pdf)
+     — exact values sampled from the organizer's design file */
+  --brand-blue: #2076e1; /* eyebrow + “Mustika” accent */
+  --brand-red: #ca1810;  /* “Important Dates” heading */
+  --dates-gray: #737373; /* date descriptions */
+
   /* Status */
   --status-red: #d70015;
   --status-green: #248a3d;
@@ -102,6 +108,9 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-gold: var(--gold);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-dates-gray: var(--dates-gray);
   --font-sans: var(--font-sans);
   --radius-card: var(--r-xl);
   --radius-panel: var(--r-2xl);
@@ -473,6 +482,23 @@ body {
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 30%, transparent 75%);
+}
+
+/* ---------- Grid paper (homepage PDF background, rebuilt in CSS) ----------
+   Sampled from the organizer's design PDF: near-white blue ground (#f7fafe),
+   soft sky glows in the corners (#c1defe at the edges fading in ~55%), and a
+   faint 50px blue graph grid (line ≈ rgba(96,145,215,0.10) over the ground). */
+
+.grid-paper {
+  background-color: #f7fafe;
+  background-image:
+    radial-gradient(ellipse 48% 42% at 0% 0%, rgba(147, 197, 253, 0.62), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 100% 0%, rgba(186, 217, 254, 0.42), transparent 62%),
+    radial-gradient(ellipse 54% 46% at 0% 100%, rgba(147, 197, 253, 0.56), transparent 62%),
+    radial-gradient(ellipse 54% 46% at 100% 100%, rgba(147, 197, 253, 0.58), transparent 62%),
+    linear-gradient(rgba(96, 145, 215, 0.082) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 145, 215, 0.082) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 50px 50px, 50px 50px;
 }
 
 /* ---------- Reduced motion — mandatory ---------- */

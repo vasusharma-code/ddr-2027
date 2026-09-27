@@ -16,9 +16,9 @@ export function Typeline() {
   const [len, setLen] = useState(typeline[0].length);
   const [phase, setPhase] = useState<Phase>("deleting"); // wipe the SSR text, then cycle
   const [armed, setArmed] = useState(false);
+  const [phraseIdx, setPhraseIdx] = useState(0);
   const hostRef = useRef<HTMLParagraphElement>(null);
   const inViewRef = useRef(true);
-  const phraseIdx = useRef(0);
 
   // Arm on: motion allowed + on-screen + tab visible
   useEffect(() => {
@@ -43,7 +43,7 @@ export function Typeline() {
   // Type → hold → wipe → next phrase. One timeout per step, always cleaned up.
   useEffect(() => {
     if (!armed) return;
-    const phrase = typeline[phraseIdx.current];
+    const phrase = typeline[phraseIdx];
     let t: number;
     if (phase === "typing") {
       t =
@@ -55,14 +55,14 @@ export function Typeline() {
         len > 0
           ? window.setTimeout(() => setLen(len - 1), 14) // fast wipe
           : window.setTimeout(() => {
-              phraseIdx.current = (phraseIdx.current + 1) % typeline.length;
+              setPhraseIdx((i) => (i + 1) % typeline.length);
               setPhase("typing");
             }, 380); // beat before the next phrase lands
     }
     return () => window.clearTimeout(t);
-  }, [armed, len, phase]);
+  }, [armed, len, phase, phraseIdx]);
 
-  const phrase = typeline[phraseIdx.current];
+  const phrase = typeline[phraseIdx];
   const shown = armed ? phrase.slice(0, len) : phrase;
   const typing = armed && phase === "typing" && len < phrase.length;
 

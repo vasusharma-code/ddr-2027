@@ -8,10 +8,11 @@
 export const site = {
   name: "DD Robocon 2027",
   tagline: "India's national robotics championship",
-  // India edition details are not yet announced — shown as TBA everywhere.
+  // India edition calendar comes from the organizer's design PDF (UI folder);
+  // registration form links are still to be announced.
   indiaEdition: {
-    status: "To be announced",
-    note: "Dates and registration for DD Robocon 2027 India will be announced here.",
+    status: "Dates announced",
+    note: "The India edition calendar is on the homepage — registration links to be announced.",
   },
   links: {
     abuSite: "https://aburobocon2027.id/",
@@ -153,4 +154,77 @@ export const typeline = [
   "Claim the Sanctuary Mandate.",
   "Enshrine the Mustika.",
   "Represent India.",
+] as const;
+
+/**
+ * Homepage hero — copy verbatim from the organizer's design PDF
+ * (UI/DD Robocon 2027 The Quest for Mustika.pdf, pages 1–3).
+ */
+export const home = {
+  eyebrow: "Win a chance to represent India in Solo, Indonesia!",
+  titleLines: [
+    { text: "DD Robocon 2027", accent: null },
+    { text: "The Pursuit for ", accent: "Mustika" },
+  ],
+  paragraphs: [
+    "DD Robocon India 2027, organized by IIT Delhi, Prasar Bharati, and STPI, serves as the exclusive national qualifier for the highly anticipated International Robotics Competition, ABU Robocon 2027. This thrilling event challenges robots to master complex physical tasks in “The Pursuit of Mustika Nusantara” against the clock, while fostering lasting bonds among visionary young minds. Welcome to the future of innovation!",
+    "Showcase your engineering prowess on the global stage! The winner of DD Robocon India 2027 will proudly represent the nation in the Asia-Pacific Robocon competition, hosted in Solo, Indonesia. Step up to the challenge, and let your innovation shine on an international platform!",
+  ],
+  heroArt: {
+    src: "/media/mustika-title-art.webp",
+    alt: 'Official "The Pursuit of Mustika Nusantara" artwork of ABU Robocon 2027',
+    width: 1600,
+    height: 900,
+  },
+  logo: {
+    src: "/brand/dd-robocon-2027-logo.png",
+    alt: "DD Robocon 2027 — The National Robotics Championship",
+    width: 1028,
+    height: 552,
+  },
+} as const;
+
+/**
+ * India edition milestones — from the organizer's design PDF (page 4) in the
+ * structure of the 2026 site's Important Dates. The PDF's "31st January 2026"
+ * is a typo: the poster page in the same file says "31st Jan 2027 · Stage 1
+ * Submission", so 2027 it is.
+ */
+export const importantDates = [
+  {
+    day: "31",
+    ordinal: "st",
+    date: " December 2026",
+    description: "Pre-registration for DD Robocon 2027",
+  },
+  {
+    day: "31",
+    ordinal: "st",
+    date: " January 2027",
+    description: "Submission of Concept note and idea solution",
+  },
+  {
+    day: "15",
+    ordinal: "th",
+    date: " February 2027",
+    description: "Shortlisting for Stage 1",
+  },
+  {
+    day: "15",
+    ordinal: "th",
+    date: " May 2027",
+    description: "Deadline for Stage 2 Video Submission",
+  },
+  {
+    day: "31",
+    ordinal: "st",
+    date: " May 2027",
+    description: "Stage 2 Shortlisting",
+  },
+  {
+    day: "1-4 ",
+    ordinal: null,
+    date: "July 2027",
+    description: "DD Robocon 2027 Final Event",
+  },
 ] as const;
