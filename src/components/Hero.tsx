@@ -1,143 +1,70 @@
 import type { CSSProperties } from "react";
-import { contest, site } from "@/content/site";
-import { Typeline } from "./Typeline";
+import Image from "next/image";
+import { home } from "@/content/site";
 
 /**
- * Hero — server-rendered, zero JS. One-shot CSS mask reveal on load,
- * ambient liquid orbs + the blueprint grid carried from DD Robocon identity.
+ * Hero — rebuilt to the organizer's design PDF (UI folder, pages 1–3):
+ * grid-paper ground, blue eyebrow, two-line display title with “Mustika” in
+ * the PDF blue, two body paragraphs, and the official Mustika Nusantara
+ * artwork on the right. Server-rendered, zero JS; entrance motion is the
+ * CSS mask/fade system in globals.css.
  */
 export function Hero() {
   return (
-    <section
-      id="top"
-      aria-label="DD Robocon 2027"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-[calc(var(--nav-h)+48px)] pb-20"
-    >
-      {/* Blueprint grid — engineering-drawing signature */}
-      <div className="blueprint absolute inset-0" aria-hidden="true" />
-
-      {/* Ambient liquid orbs */}
-      <div className="absolute inset-0" aria-hidden="true">
-        <div
-          className="orb left-[-10%] top-[-12%] h-[46vw] w-[46vw] max-h-[560px] max-w-[560px]"
-          style={{ background: "radial-gradient(circle at 35% 35%, rgba(0,113,227,0.16), transparent 65%)" }}
-        />
-        <div
-          className="orb right-[-14%] top-[18%] h-[40vw] w-[40vw] max-h-[480px] max-w-[480px]"
-          style={{
-            background: "radial-gradient(circle at 60% 40%, rgba(210,130,30,0.12), transparent 65%)",
-            animationDelay: "-8s",
-            animationDuration: "28s",
-          }}
-        />
-        <div
-          className="orb bottom-[-16%] left-[28%] h-[42vw] w-[42vw] max-h-[520px] max-w-[520px]"
-          style={{
-            background: "radial-gradient(circle at 50% 50%, rgba(88,86,214,0.08), transparent 65%)",
-            animationDelay: "-16s",
-            animationDuration: "32s",
-          }}
-        />
-      </div>
-
-      <div className="container-apple relative">
-        {/* Eyebrow chip */}
-        <p className="fade-in mb-7" style={{ "--line-delay": "0ms" } as CSSProperties}>
-          <span className="glass-chip inline-flex items-center gap-2 rounded-pill px-4 py-2 text-[13px] font-medium tracking-[-0.01em] text-ink-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-40" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            ABU Robocon 2027 · Solo, Indonesia
-          </span>
-        </p>
-
-        {/* Display headline — mask reveal per line */}
-        <h1 className="display-hero mb-8">
-          <span className="mask-line" style={{ "--line-delay": "80ms" } as CSSProperties}>
-            <span>India&apos;s arena.</span>
-          </span>
-          <span className="mask-line" style={{ "--line-delay": "180ms" } as CSSProperties}>
-            <span>
-              The world&apos;s <span className="text-accent">stage.</span>
-            </span>
-          </span>
-        </h1>
-
-        {/* Typed phrase cycler — the verbs of the game, landing key by key */}
-        <div className="fade-in mb-7" style={{ "--line-delay": "280ms" } as CSSProperties}>
-          <Typeline />
-        </div>
-
-        <p className="fade-in lede max-w-[42ch]" style={{ "--line-delay": "380ms" } as CSSProperties}>
-          India&apos;s national robotics championship. One team earns the right to
-          represent the country at{" "}
-          <strong className="font-semibold text-ink">
-            &ldquo;{contest.theme}&rdquo;
-          </strong>{" "}
-          — {contest.title}, {contest.contestDayShort}.
-        </p>
-
-        {/* CTAs */}
-        <div
-          className="fade-in mt-10 flex flex-wrap items-center gap-3"
-          style={{ "--line-delay": "420ms" } as CSSProperties}
-        >
-          <a
-            href={site.links.rulebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-liquid"
-          >
-            Read the Rulebook
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M3 9L9 3M9 3H4.5M9 3v4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-          <a
-            href={site.links.trailer}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-secondary btn-liquid"
-          >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M6.6 5.6l4 2.4-4 2.4V5.6z" fill="currentColor" />
-            </svg>
-            Watch the trailer
-          </a>
-        </div>
-
-        {/* Fact chips */}
-        <dl
-          className="fade-in mt-14 flex flex-wrap gap-2.5"
-          style={{ "--line-delay": "520ms" } as CSSProperties}
-          aria-label="Contest facts"
-        >
-          {[
-            { term: "Contest day", value: contest.contestDayShort },
-            { term: "Venue", value: "Edutorium UMS, Solo" },
-            { term: "Game", value: contest.theme },
-            { term: "Rulebook", value: "v1.1 · out now" },
-          ].map((fact) => (
-            <div
-              key={fact.term}
-              className="glass-chip card-lift flex min-h-11 items-center gap-2.5 rounded-pill px-4 py-2"
+    <section id="top" aria-label="DD Robocon 2027" className="grid-paper relative overflow-hidden">
+      <div className="mx-auto w-full max-w-[1464px] px-[clamp(20px,2.8vw,40px)] pb-[clamp(64px,9vh,100px)] pt-[calc(var(--nav-h)+clamp(48px,8vh,84px))]">
+        <div className="grid items-center gap-[clamp(2.5rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,780px)_minmax(260px,1fr)] lg:gap-14">
+          {/* Copy column — verbatim from the PDF */}
+          <div>
+            <p
+              className="fade-in text-[13px] font-bold uppercase tracking-[0.11em] text-brand-blue sm:text-[15px] lg:text-[1.1875rem]"
+              style={{ "--line-delay": "0ms" } as CSSProperties}
             >
-              <dt className="text-[13px] text-ink-2">{fact.term}</dt>
-              <dd className="num-tabular text-[13px] font-semibold tracking-[-0.01em] text-ink">
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+              {home.eyebrow}
+            </p>
 
-        <p
-          className="fade-in mt-6 text-[13px] text-ink-2"
-          style={{ "--line-delay": "600ms" } as CSSProperties}
-        >
-          India edition dates &amp; registration — {site.indiaEdition.status.toLowerCase()}.
-        </p>
+            <h1 className="mt-5 text-[clamp(2.5rem,4.75vw,4.35rem)] font-bold leading-[1.09] tracking-[-0.02em] text-ink">
+              {home.titleLines.map((line, i) => (
+                <span
+                  key={line.text}
+                  className="mask-line"
+                  style={{ "--line-delay": `${100 + i * 120}ms` } as CSSProperties}
+                >
+                  <span>
+                    {line.text}
+                    {line.accent && <span className="text-brand-blue">{line.accent}</span>}
+                  </span>
+                </span>
+              ))}
+            </h1>
+
+            {home.paragraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className="fade-in mt-14 max-w-[47.5rem] text-[clamp(1rem,0.95rem+0.3vw,1.25rem)] leading-[1.4] tracking-[-0.012em] text-ink"
+                style={{ "--line-delay": `${340 + i * 140}ms` } as CSSProperties}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          {/* Official theme artwork — white ground as in the PDF */}
+          <div
+            className="fade-in relative"
+            style={{ "--line-delay": "260ms" } as CSSProperties}
+          >
+            <Image
+              src={home.heroArt.src}
+              alt={home.heroArt.alt}
+              width={home.heroArt.width}
+              height={home.heroArt.height}
+              priority
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
