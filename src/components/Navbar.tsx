@@ -67,9 +67,14 @@ export function Navbar() {
           <Link
             href="/"
             className="rounded-pill px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
-            aria-current="page"
           >
             Home
+          </Link>
+          <Link
+            href="/important-dates"
+            className="rounded-pill px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
+          >
+            Important Dates
           </Link>
           <a
             href={site.links.ddr2026}
@@ -121,6 +126,7 @@ export function Navbar() {
         <nav aria-label="Mobile" className="flex flex-col gap-2">
           {[
             { label: "Home", href: "/" },
+            { label: "Important Dates", href: "/important-dates" },
             { label: "DDR 2026", href: site.links.ddr2026, external: true },
           ].map((link, i) => (
             <Link
