@@ -76,6 +76,12 @@ export function Navbar() {
           >
             Important Dates
           </Link>
+          <Link
+            href="/newsletter"
+            className="rounded-pill px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
+          >
+            Newsletter
+          </Link>
           <a
             href={site.links.ddr2026}
             target="_blank"
@@ -127,6 +133,7 @@ export function Navbar() {
           {[
             { label: "Home", href: "/" },
             { label: "Important Dates", href: "/important-dates" },
+            { label: "Newsletter", href: "/newsletter" },
             { label: "DDR 2026", href: site.links.ddr2026, external: true },
           ].map((link, i) => (
             <Link

@@ -36,6 +36,8 @@ export function Footer() {
           <ul className="space-y-1">
             {[
               { label: "Home", href: "/" },
+              { label: "Important Dates", href: "/important-dates" },
+              { label: "Newsletter", href: "/newsletter" },
               { label: "Rulebook v1.1 (PDF)", href: site.links.rulebook, external: true },
               { label: "ABU Robocon 2027", href: site.links.abuSite, external: true },
               { label: "DD Robocon 2026", href: site.links.ddr2026, external: true },
