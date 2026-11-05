@@ -148,6 +148,30 @@ export const footer = {
   copyright: "DD Robocon",
 } as const;
 
+/**
+ * Student Interaction Session — copy verbatim from the organizer's poster
+ * (UI/Introduction to DD ROBOCON 2027.png). The registration link is the
+ * QR target printed on the poster (a live Google Form).
+ */
+export const session = {
+  eyebrow: "Student Interaction Session",
+  script: "DD Robocon is back again!",
+  title: "Introduction to DD ROBOCON 2027",
+  details: [
+    { label: "Date", value: "4 November 2027" },
+    { label: "Time", value: "5:30 PM to 7:00 PM" },
+    { label: "Mode", value: "Online" },
+  ],
+  register: "https://qrto.org/wLj7w9",
+  registerLabel: "Register here for the session",
+  poster: {
+    src: "/media/intro-session-poster.webp",
+    alt: "Official poster for the Student Interaction Session — Introduction to DD ROBOCON 2027, an online session on 4 November, 5:30–7:00 PM, with robots before a temple skyline and a registration QR code",
+    width: 1080,
+    height: 1350,
+  },
+} as const;
+
 /** Hero typeline — the verbs of the 2027 game, cycled by <Typeline />. */
 export const typeline = [
   "Build the temple towers.",
