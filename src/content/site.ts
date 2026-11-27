@@ -149,6 +149,36 @@ export const footer = {
 } as const;
 
 /**
+ * Robotics workshop — copy verbatim from the organizer's poster
+ * (UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg). The pre-register link
+ * is the QR target printed on the poster (decoded from the QR code); it was
+ * returning 404 when last checked, so the poster's own footer URL is the
+ * secondary link. Registration links never invented — only what the
+ * organizer printed.
+ */
+export const workshop = {
+  eyebrow: "Robotics Workshop",
+  script: "We’re back!",
+  title: "How to Build an Autonomous Robot?",
+  lede: "Want to expand your knowledge and win exciting prizes? No prerequisites required, just a passion for robotics.",
+  details: [
+    { label: "Dates", value: "8, 9 and 10 January 2027" },
+    { label: "Timings", value: "9 am to 6 pm" },
+    { label: "Venue", value: "IIT Delhi, Hauz Khas, New Delhi" },
+  ],
+  register: "https://qrfy.io/TSn5lstDBU",
+  registerLabel: "Pre-register Here",
+  follow: "https://ddrobocon.iitd.ac.in/",
+  followLabel: "Follow ddrobocon.iitd.ac.in for updates",
+  poster: {
+    src: "/media/autonomous-robot-workshop-poster.webp",
+    alt: "Official poster for the robotics workshop How to Build an Autonomous Robot? — 8, 9 and 10 January 2027, 9 am to 6 pm at IIT Delhi, Hauz Khas, with two robot mascots flanking a pre-registration QR code",
+    width: 1080,
+    height: 1350,
+  },
+} as const;
+
+/**
  * Student Interaction Session — copy verbatim from the organizer's poster
  * (UI/Introduction to DD ROBOCON 2027.png). The registration link is the
  * QR target printed on the poster (a live Google Form).
