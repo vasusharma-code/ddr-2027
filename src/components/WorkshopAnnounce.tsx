@@ -4,8 +4,7 @@ import { workshop } from "@/content/site";
 /**
  * Robotics workshop — the organizer's announcement poster
  * (UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg) as a pinned print beside
- * the workshop facts and the pre-registration CTA (the poster's QR target),
- * with the poster's footer "follow for updates" link as the secondary action.
+ * the workshop facts and the pre-registration CTA (the poster's QR target).
  * Mirrors SessionAnnounce (poster left, tilt reversed, wash ground) so the
  * two announcements read as a pair, not a repeat. Copy is verbatim.
  */
@@ -52,30 +51,6 @@ export function WorkshopAnnounce() {
               className="btn btn-primary btn-liquid"
             >
               {workshop.registerLabel}
-              <svg
-                width="11"
-                height="11"
-                viewBox="0 0 12 12"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <path
-                  d="M3 9L9 3M9 3H4.5M9 3v4.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-            <a
-              href={workshop.follow}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary btn-liquid"
-            >
-              {workshop.followLabel}
               <svg
                 width="11"
                 height="11"
