@@ -149,11 +149,27 @@ export const footer = {
 } as const;
 
 /**
- * Robotics workshop — copy verbatim from the organizer's poster
- * (UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg). The pre-register link
- * is the QR target printed on the poster (decoded from the QR code); it was
- * returning 404 when last checked (27 Nov 2026). Registration links never
- * invented — only what the organizer printed.
+ * DD Robocon 2027 pre-registration — the organizer's Google Form (link
+ * supplied by the site owner, 4 Dec 2026). The deadline is the organizer's
+ * design PDF (page 4): "31st December 2026 — Pre-registration for DD
+ * Robocon 2027", the first India-edition milestone in `importantDates`.
+ */
+export const preregistration = {
+  eyebrow: "DD Robocon 2027",
+  title: "Pre-registration is open.",
+  note: "Closes 31 December 2026.",
+  register:
+    "https://docs.google.com/forms/d/e/1FAIpQLSdx0tch89OmPsWhNx3AheOexyE4RNXG0O5Bk33yw1BG7KZ9nA/viewform",
+  registerLabel: "Pre-register now",
+} as const;
+
+/**
+ * Robotics workshop — copy verbatim from the organizer's poster (revised
+ * artwork supplied 4 Dec 2026: UI/709e545b-4cee-41c5-814e-29f53fed0655.jpg;
+ * the original was UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg). The
+ * pre-register link is the QR target printed on the original poster (decoded
+ * from the QR code); it was returning 404 when last checked (27 Nov 2026).
+ * Registration links never invented — only what the organizer printed.
  */
 export const workshop = {
   eyebrow: "Robotics Workshop",
@@ -168,7 +184,7 @@ export const workshop = {
   register: "https://qrfy.io/TSn5lstDBU",
   registerLabel: "Pre-register Here",
   poster: {
-    src: "/media/autonomous-robot-workshop-poster.webp",
+    src: "/media/autonomous-robot-workshop-poster-v2.webp",
     alt: "Official poster for the robotics workshop How to Build an Autonomous Robot? — 8, 9 and 10 January 2027, 9 am to 6 pm at IIT Delhi, Hauz Khas, with two robot mascots flanking a pre-registration QR code",
     width: 1080,
     height: 1350,

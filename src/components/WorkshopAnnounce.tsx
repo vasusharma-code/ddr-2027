@@ -3,7 +3,7 @@ import { workshop } from "@/content/site";
 
 /**
  * Robotics workshop — the organizer's announcement poster
- * (UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg) as a pinned print beside
+ * (UI/709e545b-4cee-41c5-814e-29f53fed0655.jpg) as a pinned print beside
  * the workshop facts and the pre-registration CTA (the poster's QR target).
  * Mirrors SessionAnnounce (poster left, tilt reversed, wash ground) so the
  * two announcements read as a pair, not a repeat. Copy is verbatim.
