@@ -3,7 +3,7 @@ import { workshop } from "@/content/site";
 
 /**
  * Robotics workshop — the organizer's announcement poster
- * (UI/709e545b-4cee-41c5-814e-29f53fed0655.jpg) as a pinned print beside
+ * (UI/Copy of 2027 Robocon Workshop Poster.png) as a pinned print beside
  * the workshop facts and the pre-registration CTA (the poster's QR target).
  * Mirrors SessionAnnounce (poster left, tilt reversed, wash ground) so the
  * two announcements read as a pair, not a repeat. Copy is verbatim.
@@ -31,8 +31,16 @@ export function WorkshopAnnounce() {
           <p className="lede mt-5 max-w-[52ch]">{workshop.lede}</p>
 
           <dl className="mt-7 grid gap-x-8 gap-y-4 rounded-xl border border-separator bg-surface/70 px-5 py-5 sm:grid-cols-3 sm:gap-y-5 sm:px-6">
-            {workshop.details.map((detail) => (
-              <div key={detail.label}>
+            {/* The deadline closes the list: one full-width row under the facts */}
+            {workshop.details.map((detail, index) => (
+              <div
+                key={detail.label}
+                className={
+                  index === workshop.details.length - 1
+                    ? "border-t border-separator pt-4 sm:col-span-3 sm:pt-5"
+                    : undefined
+                }
+              >
                 <dt className="text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-ink-2">
                   {detail.label}
                 </dt>
