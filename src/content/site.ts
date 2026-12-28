@@ -184,11 +184,16 @@ export const workshop = {
     { label: "Dates", value: "8, 9 and 10 January 2027" },
     { label: "Timings", value: "9 am to 6 pm" },
     { label: "Venue", value: "IIT Delhi, Hauz Khas, New Delhi" },
-    { label: "Registration", value: "Open till 25 December 2026" },
+    {
+      label: "Registration",
+      previousValue: "Open till 25 December 2026",
+      value: "Open till 31 December 2026",
+      updated: true,
+    },
   ],
   register:
     "https://docs.google.com/forms/d/e/1FAIpQLSf8JpxVJCj0HXt7vTekOW4MqOPa0sw8SILsSmKQhpLLXjUygQ/viewform?usp=header",
-  registerLabel: "Pre-register Here",
+  registerLabel: "Register Here",
   poster: {
     src: "/media/autonomous-robot-workshop-poster-v3.webp",
     alt: "Official poster for the robotics workshop How to Build an Autonomous Robot? — 8, 9 and 10 January 2027, 9 am to 6 pm at IIT Delhi, Hauz Khas, New Delhi, registrations open till 25 December 2026, with two robot mascots flanking a sign-up QR code",
