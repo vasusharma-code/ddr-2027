@@ -45,7 +45,16 @@ export function WorkshopAnnounce() {
                   {detail.label}
                 </dt>
                 <dd className="num-tabular mt-1 text-[clamp(0.98rem,0.92rem+0.3vw,1.15rem)] font-semibold leading-snug text-ink">
-                  {detail.value}
+                  {"previousValue" in detail && detail.previousValue ? (
+                    <>
+                      <span className="block text-dates-gray line-through decoration-2">
+                        {detail.previousValue}
+                      </span>
+                      <span className="block">{detail.value}</span>
+                    </>
+                  ) : (
+                    detail.value
+                  )}
                 </dd>
               </div>
             ))}
