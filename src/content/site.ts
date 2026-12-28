@@ -150,25 +150,29 @@ export const footer = {
 
 /**
  * DD Robocon 2027 pre-registration — the organizer's Google Form (link
- * supplied by the site owner, 4 Dec 2026). The deadline is the organizer's
+ * supplied by the site owner, 4 Dec 2026). The deadline was the organizer's
  * design PDF (page 4): "31st December 2026 — Pre-registration for DD
- * Robocon 2027", the first India-edition milestone in `importantDates`.
+ * Robocon 2027"; moved up to 25 December 2026 by the site owner, 22 Dec
+ * 2026. The first India-edition milestone in `importantDates` moves with it.
  */
 export const preregistration = {
   eyebrow: "DD Robocon 2027",
   title: "Pre-registration is open.",
-  note: "Closes 31 December 2026.",
+  note: "Closes 25 December 2026.",
   register:
     "https://docs.google.com/forms/d/e/1FAIpQLSdx0tch89OmPsWhNx3AheOexyE4RNXG0O5Bk33yw1BG7KZ9nA/viewform",
   registerLabel: "Pre-register now",
 } as const;
 
 /**
- * Robotics workshop — copy verbatim from the organizer's poster (revised
- * artwork supplied 4 Dec 2026: UI/709e545b-4cee-41c5-814e-29f53fed0655.jpg;
- * the original was UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg). The
- * pre-register link is the QR target printed on the original poster (decoded
- * from the QR code); it was returning 404 when last checked (27 Nov 2026).
+ * Robotics workshop — copy verbatim from the organizer's poster (artwork
+ * revised twice: 4 Dec 2026, UI/709e545b-4cee-41c5-814e-29f53fed0655.jpg,
+ * original UI/WhatsApp Image 2026-11-23 at 4.12.36 PM.jpeg; and 22 Dec
+ * 2026, UI/Copy of 2027 Robocon Workshop Poster.png, the v3 poster below,
+ * which adds the registration deadline). The script line is from the
+ * earlier artwork; the 22 Dec poster reads "An Exciting Robotics Workshop"
+ * there. The pre-register link is the QR target printed on the current
+ * poster (decoded from the QR code), a Google Form.
  * Registration links never invented — only what the organizer printed.
  */
 export const workshop = {
@@ -180,12 +184,14 @@ export const workshop = {
     { label: "Dates", value: "8, 9 and 10 January 2027" },
     { label: "Timings", value: "9 am to 6 pm" },
     { label: "Venue", value: "IIT Delhi, Hauz Khas, New Delhi" },
+    { label: "Registration", value: "Open till 25 December 2026" },
   ],
-  register: "https://qrfy.io/TSn5lstDBU",
+  register:
+    "https://docs.google.com/forms/d/e/1FAIpQLSf8JpxVJCj0HXt7vTekOW4MqOPa0sw8SILsSmKQhpLLXjUygQ/viewform?usp=header",
   registerLabel: "Pre-register Here",
   poster: {
-    src: "/media/autonomous-robot-workshop-poster-v2.webp",
-    alt: "Official poster for the robotics workshop How to Build an Autonomous Robot? — 8, 9 and 10 January 2027, 9 am to 6 pm at IIT Delhi, Hauz Khas, with two robot mascots flanking a pre-registration QR code",
+    src: "/media/autonomous-robot-workshop-poster-v3.webp",
+    alt: "Official poster for the robotics workshop How to Build an Autonomous Robot? — 8, 9 and 10 January 2027, 9 am to 6 pm at IIT Delhi, Hauz Khas, New Delhi, registrations open till 25 December 2026, with two robot mascots flanking a sign-up QR code",
     width: 1080,
     height: 1350,
   },
@@ -255,13 +261,14 @@ export const home = {
  * India edition milestones — from the organizer's design PDF (page 4) in the
  * structure of the 2026 site's Important Dates. The PDF's "31st January 2026"
  * is a typo: the poster page in the same file says "31st Jan 2027 · Stage 1
- * Submission", so 2027 it is.
+ * Submission", so 2027 it is. Pre-registration: the PDF's 31st December
+ * 2026 was moved to 31 December 2026 by the site owner.
  */
 export const importantDates = [
   {
     day: "31",
     ordinal: "st",
-    date: " December 2026",
+    date: " Dec 2026",
     description: "Pre-registration for DD Robocon 2027",
   },
   {
