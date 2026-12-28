@@ -42,6 +42,20 @@ export function ImportantDates({ showLogo = true }: { showLogo?: boolean }) {
         <ul className="mx-auto mt-[clamp(2.75rem,4.2vw,3.75rem)] grid max-w-[880px] grid-cols-1 gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-20 lg:gap-y-[4rem]">
           {importantDates.map((item) => (
             <li key={item.description} className="reveal text-center">
+              {"updated" in item && item.updated && (
+                <p className="mb-2 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-brand-red">
+                  Updated
+                </p>
+              )}
+              {"previousDay" in item && item.previousDay && (
+                <p className="mb-1 text-[clamp(0.95rem,0.9rem+0.25vw,1.125rem)] font-semibold text-dates-gray line-through decoration-2">
+                  {item.previousDay}
+                  {"previousOrdinal" in item && item.previousOrdinal && (
+                    <sup className="text-[0.62em] font-bold leading-none">{item.previousOrdinal}</sup>
+                  )}
+                  {"previousDate" in item && item.previousDate}
+                </p>
+              )}
               <p className="text-[clamp(1.125rem,1rem+0.4vw,1.5rem)] font-bold leading-[1.2] text-ink">
                 {item.day}
                 {item.ordinal && (

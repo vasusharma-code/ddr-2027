@@ -266,6 +266,10 @@ export const home = {
  */
 export const importantDates = [
   {
+    updated: true,
+    previousDay: "25",
+    previousOrdinal: "th",
+    previousDate: " December 2026",
     day: "31",
     ordinal: "st",
     date: " Dec 2026",
