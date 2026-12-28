@@ -262,13 +262,13 @@ export const home = {
  * structure of the 2026 site's Important Dates. The PDF's "31st January 2026"
  * is a typo: the poster page in the same file says "31st Jan 2027 · Stage 1
  * Submission", so 2027 it is. Pre-registration: the PDF's 31st December
- * 2026 was moved up to 25 December 2026 by the site owner, 22 Dec 2026.
+ * 2026 was moved to 31 December 2026 by the site owner.
  */
 export const importantDates = [
   {
-    day: "25",
-    ordinal: "th",
-    date: " December 2026",
+    day: "31",
+    ordinal: "st",
+    date: " Dec 2026",
     description: "Pre-registration for DD Robocon 2027",
   },
   {
