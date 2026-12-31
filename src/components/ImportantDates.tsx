@@ -49,11 +49,13 @@ export function ImportantDates({ showLogo = true }: { showLogo?: boolean }) {
               )}
               {"previousDay" in item && item.previousDay && (
                 <p className="mb-1 text-[clamp(0.95rem,0.9rem+0.25vw,1.125rem)] font-semibold text-dates-gray line-through decoration-2">
-                  {item.previousDay}
-                  {"previousOrdinal" in item && item.previousOrdinal && (
-                    <sup className="text-[0.62em] font-bold leading-none">{item.previousOrdinal}</sup>
-                  )}
-                  {"previousDate" in item && item.previousDate}
+                  <del>
+                    {item.previousDay}
+                    {"previousOrdinal" in item && item.previousOrdinal && (
+                      <sup className="text-[0.62em] font-bold leading-none">{item.previousOrdinal}</sup>
+                    )}
+                    {"previousDate" in item && item.previousDate}
+                  </del>
                 </p>
               )}
               <p className="text-[clamp(1.125rem,1rem+0.4vw,1.5rem)] font-bold leading-[1.2] text-ink">
@@ -66,6 +68,11 @@ export function ImportantDates({ showLogo = true }: { showLogo?: boolean }) {
               <p className="mx-auto mt-3 max-w-[17ch] text-[clamp(0.95rem,0.9rem+0.25vw,1.25rem)] font-bold leading-[1.35] text-dates-gray">
                 {item.description}
               </p>
+              {"extensionNote" in item && item.extensionNote && (
+                <p className="mx-auto mt-2 max-w-[36ch] text-base italic leading-relaxed text-dates-gray">
+                  {item.extensionNote}
+                </p>
+              )}
             </li>
           ))}
         </ul>

@@ -23,8 +23,14 @@ export function Preregister() {
             >
               {preregistration.title}
             </h2>
-            <p className="num-tabular mt-1.5 text-[1.0625rem] leading-normal text-ink">
-              {preregistration.note}
+            <p className="num-tabular mt-1.5 text-[1.0625rem] italic leading-normal text-ink">
+              <del className="block text-dates-gray decoration-2">
+                {preregistration.previousNote}
+              </del>
+              <span className="block">{preregistration.note}</span>
+            </p>
+            <p className="mt-2 max-w-[62ch] text-base italic leading-relaxed text-dates-gray">
+              {preregistration.extensionNote}
             </p>
           </div>
 

@@ -152,13 +152,16 @@ export const footer = {
  * DD Robocon 2027 pre-registration — the organizer's Google Form (link
  * supplied by the site owner, 4 Dec 2026). The deadline was the organizer's
  * design PDF (page 4): "31st December 2026 — Pre-registration for DD
- * Robocon 2027"; moved up to 25 December 2026 by the site owner, 22 Dec
- * 2026. The first India-edition milestone in `importantDates` moves with it.
+ * Robocon 2027". The site owner extended the published 31 December 2026
+ * deadline by seven days to 7 January 2027.
  */
 export const preregistration = {
   eyebrow: "DD Robocon 2027",
   title: "Pre-registration is open.",
-  note: "Closes 25 December 2026.",
+  previousNote: "Closes 31 December 2026.",
+  note: "Closes 7 January 2027.",
+  extensionNote:
+    "Due to enthusiastic responses this year, we’re extending registration by 7 days, until 7 January 2027, to encourage other teams.",
   register:
     "https://docs.google.com/forms/d/e/1FAIpQLSdx0tch89OmPsWhNx3AheOexyE4RNXG0O5Bk33yw1BG7KZ9nA/viewform",
   registerLabel: "Pre-register now",
@@ -186,11 +189,13 @@ export const workshop = {
     { label: "Venue", value: "IIT Delhi, Hauz Khas, New Delhi" },
     {
       label: "Registration",
-      previousValue: "Open till 25 December 2026",
-      value: "Open till 31 December 2026",
+      previousValue: "Open till 31 December 2026",
+      value: "Open till 7 January 2027",
       updated: true,
     },
   ],
+  extensionNote:
+    "To help the maximum number of students, we’re extending registration by 7 days, until 7 January 2027.",
   register:
     "https://docs.google.com/forms/d/e/1FAIpQLSf8JpxVJCj0HXt7vTekOW4MqOPa0sw8SILsSmKQhpLLXjUygQ/viewform?usp=header",
   registerLabel: "Register Here",
@@ -266,19 +271,21 @@ export const home = {
  * India edition milestones — from the organizer's design PDF (page 4) in the
  * structure of the 2026 site's Important Dates. The PDF's "31st January 2026"
  * is a typo: the poster page in the same file says "31st Jan 2027 · Stage 1
- * Submission", so 2027 it is. Pre-registration: the PDF's 31st December
- * 2026 was moved to 31 December 2026 by the site owner.
+ * Submission", so 2027 it is. Pre-registration has since been extended
+ * from 31 December 2026 to 7 January 2027 by the site owner.
  */
 export const importantDates = [
   {
     updated: true,
-    previousDay: "25",
-    previousOrdinal: "th",
+    previousDay: "31",
+    previousOrdinal: "st",
     previousDate: " December 2026",
-    day: "31",
-    ordinal: "st",
-    date: " Dec 2026",
+    day: "7",
+    ordinal: "th",
+    date: " January 2027",
     description: "Pre-registration for DD Robocon 2027",
+    extensionNote:
+      "Due to enthusiastic responses this year, we’re extending registration by 7 days, until 7 January 2027, to encourage other teams.",
   },
   {
     day: "31",
