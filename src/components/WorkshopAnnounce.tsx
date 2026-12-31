@@ -47,9 +47,9 @@ export function WorkshopAnnounce() {
                 <dd className="num-tabular mt-1 text-[clamp(0.98rem,0.92rem+0.3vw,1.15rem)] font-semibold leading-snug text-ink">
                   {"previousValue" in detail && detail.previousValue ? (
                     <>
-                      <span className="block text-dates-gray line-through decoration-2">
+                      <del className="block text-dates-gray decoration-2">
                         {detail.previousValue}
-                      </span>
+                      </del>
                       <span className="block">{detail.value}</span>
                     </>
                   ) : (
@@ -59,6 +59,9 @@ export function WorkshopAnnounce() {
               </div>
             ))}
           </dl>
+          <p className="mt-3 max-w-[62ch] text-base italic leading-relaxed text-dates-gray">
+            {workshop.extensionNote}
+          </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
