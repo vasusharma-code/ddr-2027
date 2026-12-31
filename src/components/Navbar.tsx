@@ -41,7 +41,9 @@ export function Navbar() {
   const close = useCallback(() => setOpen(false), []);
 
   return (
-    <header className={`glass-nav ${scrolled ? "scrolled" : ""} fixed inset-x-0 top-0 z-50`}>
+    <header
+      className={`glass-nav ${scrolled ? "scrolled" : ""} ${open ? "menu-open" : ""} fixed inset-x-0 top-0 z-50`}
+    >
       <nav
         aria-label="Primary"
         className="container-apple flex h-[var(--nav-h)] items-center justify-between gap-4"

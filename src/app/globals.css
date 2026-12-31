@@ -255,6 +255,14 @@ body {
   }
 }
 
+.glass-nav.menu-open {
+  background: var(--canvas);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: var(--hairline);
+  box-shadow: var(--shadow-nav);
+}
+
 .glass-chip {
   background: var(--glass-card);
   -webkit-backdrop-filter: saturate(150%) blur(16px);
